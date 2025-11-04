@@ -31,8 +31,14 @@ class Bird:
         self.frame = 0
         self.face_dir = 1
 
-    def draw(self):
-        self.image.draw(self.x, self.y)
-        pass
     def update(self):
-        pass
+        self.frame = (self.frame + FRAMES_PER_SECOND * game_framework.frame_time) % 14
+
+        self.x += self.face_dir * RUN_SPEED_PPS * game_framework.frame_time
+        if self.x < 0:
+            self.face_dir = 1
+        elif self.x > 800:
+            self.face_dir = -1
+
+    def draw(self):
+        self.image.clip_composire_draw(int(self.frame) % 5 * int(self.image_x/5),(2-int(self.frame) // 5 * int(self.image_y/3),self.size_x,self.size_y, ) )
