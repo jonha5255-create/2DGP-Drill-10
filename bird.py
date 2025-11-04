@@ -43,3 +43,4 @@ class Bird:
 
     def draw(self):
         self.image.clip_composite_draw(int(self.frame) % 5 * int(self.image_x/5),(2-int(self.frame) // 5)* int(self.image_y/3),self.size_x,self.size_y,0,'' if self.face_dir == 1 else 'h',self.x,self.y,100,80)
+
