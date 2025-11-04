@@ -19,12 +19,10 @@ FRAMES_PER_SECOND = FRAMES_PER_ACTION * ACTION_PER_TIME
 
 class Bird:
     def __init__(self):
-        self.image = None
-        if Bird.image == None:
-            Bird.image = load_image('bird_animation.png')
+        Bird.image = load_image('bird_animation.png')
         self.image_x = 918
         self.image_y = 506
-        self.x = random.randint(100, 700)
+        self.x = random.randint(100, 1500)
         self.y = random.randint(300, 500)
         self.size_x = 184
         self.size_y = 169
@@ -37,8 +35,8 @@ class Bird:
         self.x += self.face_dir * RUN_SPEED_PPS * game_framework.frame_time
         if self.x < 0:
             self.face_dir = 1
-        elif self.x > 800:
+        elif self.x > 1600:
             self.face_dir = -1
 
     def draw(self):
-        self.image.clip_composire_draw(int(self.frame) % 5 * int(self.image_x/5),(2-int(self.frame) // 5)* int(self.image_y/3),self.size_x,self.size_y,0,'' if self.face_dir == 1 else 'h',self.x,self.y,100,100)
+        self.image.clip_composite_draw(int(self.frame) % 5 * int(self.image_x/5),(2-int(self.frame) // 5)* int(self.image_y/3),self.size_x,self.size_y,0,'' if self.face_dir == 1 else 'h',self.x,self.y,100,100)
