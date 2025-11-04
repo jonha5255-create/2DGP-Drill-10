@@ -5,8 +5,11 @@ import random
 import game_framework
 
 # 새의 런 스피드 계산
+# 새의 날개짓 속도 0.2초에 1번
+# 새의 날개짓 프레임 14프레임
+# 새의 속도 70 Km / h
 PIXEL_PER_METER = (10.0 / 1.7)
-RUN_SPEED_KMPH = 50.0  # Km / Hour
+RUN_SPEED_KMPH = 70.0  # Km / Hour
 RUN_SPEED_MPM = (RUN_SPEED_KMPH * 1000.0 / 60.0)
 RUN_SPEED_MPS = (RUN_SPEED_MPM / 60.0)
 RUN_SPEED_PPS = (RUN_SPEED_MPS * PIXEL_PER_METER)
