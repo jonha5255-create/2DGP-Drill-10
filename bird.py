@@ -12,6 +12,14 @@ class Bird:
         self.image = None
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
+        self.image_x = 918
+        self.image_y = 506
+        self.x = random.randint(100, 700)
+        self.y = random.randint(300, 500)
+        self.size_x = 184
+        self.size_y = 169
+        self.frame = 0
+        self.face_dir = 1
 
     def draw(self):
         self.image.draw(self.x, self.y)
